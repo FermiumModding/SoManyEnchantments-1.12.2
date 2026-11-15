@@ -73,13 +73,17 @@ public class EnchantmentCurseofPossession extends EnchantmentCurse {
 		int level = EnchantmentHelper.getEnchantmentLevel(this, origStack);
 		if(level > 0) {
 			ItemStack copyStack = origStack.copy();
-			boolean flag = player.inventory.addItemStackToInventory(copyStack);
-			if(!flag && !player.world.isRemote) {
-				EntityItem entityItem = player.entityDropItem(copyStack, (-0.3F + player.getEyeHeight()));
-				if(entityItem != null) {
-					entityItem.setOwner(player.getName());
-					entityItem.setNoPickupDelay();
-					entityItem.setEntityInvulnerable(true);
+			boolean wasPutInMainInventory = player.inventory.addItemStackToInventory(copyStack);
+			if(!wasPutInMainInventory && !player.world.isRemote) {
+				if(player.getHeldItemOffhand().isEmpty())
+					player.inventory.offHandInventory.set(0, copyStack);
+				else {
+					EntityItem entityItem = player.entityDropItem(copyStack, (-0.3F + player.getEyeHeight()));
+					if(entityItem != null) {
+						entityItem.setOwner(player.getName());
+						entityItem.setNoPickupDelay();
+						entityItem.setEntityInvulnerable(true);
+					}
 				}
 			}
 			event.setCanceled(true);
@@ -100,6 +104,11 @@ public class EnchantmentCurseofPossession extends EnchantmentCurse {
 			if(player != null && !player.isCreative()) {
 				if(player.isEntityAlive()) {
 					if(player.addItemStackToInventory(copyStack)) {
+						event.setCanceled(true);
+						return;
+					}
+					else if(player.getHeldItemOffhand().isEmpty()) {
+						player.inventory.offHandInventory.set(0, copyStack);
 						event.setCanceled(true);
 						return;
 					}
