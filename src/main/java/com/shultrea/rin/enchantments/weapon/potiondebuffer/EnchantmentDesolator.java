@@ -66,7 +66,7 @@ public class EnchantmentDesolator extends EnchantmentBase {
 		if(CompatUtil.isRLCombatLoaded() && attacker.getRNG().nextFloat() > RLCombatCompat.getOnEntityDamagedAltStrength()) return;
 		if (attacker.getRNG().nextFloat() <= 0.15F * (float) level) {
             PotionEffect effect = victim.getActivePotionEffect(MobEffects.RESISTANCE);
-            int amp = -level;
+            int amp = Math.min(-level, -2);
             if (effect != null) {
                 amp = Math.min(effect.getAmplifier(), amp);
             }
