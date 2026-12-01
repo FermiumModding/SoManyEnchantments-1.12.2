@@ -3,6 +3,8 @@ package com.shultrea.rin.config;
 import com.shultrea.rin.SoManyEnchantments;
 import com.shultrea.rin.config.folders.*;
 import com.shultrea.rin.util.UpgradeRecipe;
+import fermiumbooter.FermiumRegistryAPI;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
 import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
@@ -12,7 +14,13 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 @Config(modid = SoManyEnchantments.MODID)
+@MixinConfig(name = SoManyEnchantments.MODID, classloadEarly = true)
 public class ModConfig {
+	
+	static {
+		FermiumRegistryAPI.enqueueMixin("mixins.somanyenchantments.vanilla.json");
+		FermiumRegistryAPI.enqueueMixin("mixins.somanyenchantments.bettercombat.json", () -> FermiumRegistryAPI.isModVersionInRange("bettercombatmod", "[2,3)"));
+	}
 	
 	@Config.Comment("What enchantments should be enabled")
 	@Config.Name("Enabled Enchantments")

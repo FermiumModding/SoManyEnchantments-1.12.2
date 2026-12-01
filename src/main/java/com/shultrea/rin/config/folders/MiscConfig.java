@@ -10,7 +10,7 @@ public class MiscConfig {
     @Config.Comment("Overwrites outdated BetterSurvival handling meant for older versions of SME" + "\n" +
             "If BetterSurvival updates or you are not using BetterSurvival, disable this option")
     @Config.Name("BetterSurvival Forced Compatibility")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.somanyenchantments.compatcancel_bs.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.somanyenchantments.compatcancel_bs.json", defaultValue = true)
     @MixinConfig.CompatHandling(
             modid = "mujmajnkraftsbettersurvival",
             desired = true,
@@ -169,7 +169,7 @@ public class MiscConfig {
 
     @Config.Comment("Make infernalmobs random enchanted book drops follow the \"Random Enchantment Blacklist\" set here (by making it use the vanilla EnchantRandomly system)")
     @Config.Name("InfernalMobs Random Enchants Compatibility")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.somanyenchantments.infernalmobs_randomenchants.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.somanyenchantments.infernalmobs_randomenchants.json", defaultValue = true)
     @MixinConfig.CompatHandling(
             modid = "infernalmobs",
             desired = true,
