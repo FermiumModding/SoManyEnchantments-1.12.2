@@ -149,12 +149,12 @@ public class EnchantmentTierDamage extends EnchantmentBase {
 			case LESSSHARP: return 0.25F + 0.25F * (float)level;
 			case ADVSHARP: return 1.25F + 0.95F * (float)level;
 			case SUPSHARP: return 4.0F + 1.6F * (float)level;
-			case LESSSMITE: if(creatureType == EnumCreatureAttribute.UNDEAD) return 1.25F * (float)level;
-			case ADVSMITE: if(creatureType == EnumCreatureAttribute.UNDEAD) return 3.25F * (float)level;
-			case SUPSMITE: if(creatureType == EnumCreatureAttribute.UNDEAD) return 5.0F * (float)level;
-			case LESSBOA: if(creatureType == EnumCreatureAttribute.ARTHROPOD) return 1.25F * (float)level;
-			case ADVBOA: if(creatureType == EnumCreatureAttribute.ARTHROPOD) return 3.25F * (float)level;
-			case SUPBOA: if(creatureType == EnumCreatureAttribute.ARTHROPOD) return 5.0F * (float)level;
+			case LESSSMITE: return creatureType == EnumCreatureAttribute.UNDEAD ? 1.25F * (float)level : 0;
+			case ADVSMITE: return creatureType == EnumCreatureAttribute.UNDEAD ? 3.25F * (float)level : 0;
+			case SUPSMITE: return creatureType == EnumCreatureAttribute.UNDEAD ? 5.0F * (float)level : 0;
+			case LESSBOA: return creatureType == EnumCreatureAttribute.ARTHROPOD ? 1.25F * (float)level : 0;
+			case ADVBOA: return creatureType == EnumCreatureAttribute.ARTHROPOD ? 3.25F * (float)level : 0;
+			case SUPBOA: return creatureType == EnumCreatureAttribute.ARTHROPOD ? 5.0F * (float)level : 0;
 			default: return 0;
 		}
 	}
